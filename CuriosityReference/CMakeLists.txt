@@ -49,11 +49,6 @@ register_fprime_deployment(
         "${CMAKE_CURRENT_LIST_DIR}/Main.cpp"
     DEPENDS
         ${FPRIME_CURRENT_MODULE}_Top
-    CHOOSES_IMPLEMENTATIONS
-        # No RTOS, and no active components, so nothing ever blocks on a semaphore.
-        # The stub satisfies the Os_CountingSemaphore interface without pulling in an
-        # implementation that would need a scheduler.
-        Os_CountingSemaphore_Stub
 )
 
 target_link_libraries("${FPRIME_CURRENT_MODULE}" PRIVATE
