@@ -35,7 +35,7 @@ namespace Allocation {
  * here matches the flight topology. The size must agree with the frame buffer size passed
  * to frameAccumulator.configure() in instances.fpp.
  */
-extern Samd21::StaticMallocator<128, 1> frameAccumulatorAllocator;
+extern Samd21::StaticMallocator<128> frameAccumulatorAllocator;
 }  // namespace Allocation
 
 }  // namespace CmdTlmTest

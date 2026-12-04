@@ -15,7 +15,7 @@ using namespace CuriosityReference;
 
 namespace CuriosityReference {
 namespace Allocation {
-Samd21::StaticMallocator<128, 1> frameAccumulatorAllocator;
+Samd21::StaticMallocator<128> frameAccumulatorAllocator;
 }  // namespace Allocation
 }  // namespace CuriosityReference
 

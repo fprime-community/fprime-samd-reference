@@ -36,6 +36,11 @@ module CuriosityReference {
         Samd21::UsartDriver::Parity::NONE
         );
         """
+
+        @ configure() no longer emits `ready`; lateConfigure() does, telling framer the driver can accept data
+        phase Fpp.ToCpp.Phases.startTasks """
+        comDriver.lateConfigure();
+        """
     }
 
     instance i2cDriver: Samd21.I2cDriver base id 0x3030 {
