@@ -36,6 +36,12 @@ module CuriosityReference {
         Samd21::UsartDriver::Parity::NONE
         );
         """
+
+        @ start() arms the RX DMA and emits `ready`, telling framer the driver can accept
+        @ data. It calls output ports, so it must run after init() and connectComponents().
+        phase Fpp.ToCpp.Phases.startTasks """
+        comDriver.start();
+        """
     }
 
     instance i2cDriver: Samd21.I2cDriver base id 0x3030 {

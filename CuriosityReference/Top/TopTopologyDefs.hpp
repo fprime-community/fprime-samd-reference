@@ -56,10 +56,10 @@ namespace Allocation {
  * \brief frame accumulator allocation
  *
  * Svc::FrameAccumulator takes an Fw::MemAllocator to obtain its ring buffer. There is no heap on this target, so the
- * allocator is a Samd21::StaticMallocator: a compile-time arena of 1 allocation of 128 bytes, which is the frame buffer
+ * allocator is a Samd21::StaticMallocator: a compile-time 128 byte arena, sized to exactly the frame buffer
  * size passed to frameAccumulator.configure() in instances.fpp. The two numbers must agree.
  */
-extern Samd21::StaticMallocator<128, 1> frameAccumulatorAllocator;
+extern Samd21::StaticMallocator<128> frameAccumulatorAllocator;
 }  // namespace Allocation
 
 }  // namespace CuriosityReference
