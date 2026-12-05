@@ -37,9 +37,10 @@ module CuriosityReference {
         );
         """
 
-        @ configure() no longer emits `ready`; lateConfigure() does, telling framer the driver can accept data
+        @ start() arms the RX DMA and emits `ready`, telling framer the driver can accept
+        @ data. It calls output ports, so it must run after init() and connectComponents().
         phase Fpp.ToCpp.Phases.startTasks """
-        comDriver.lateConfigure();
+        comDriver.start();
         """
     }
 
