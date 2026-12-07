@@ -98,6 +98,7 @@ module CuriosityReference {
                 rg1Hz.MaxCycleTime
                 rg10s.MaxCycleTime
                 comDriver.rxOverflows
+                comDriver.rxOverruns
                 comDriver.rxBytes
                 comDriver.txBytes
                 i2cDriver.BusState
