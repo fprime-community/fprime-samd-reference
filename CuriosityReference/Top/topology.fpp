@@ -132,6 +132,11 @@ module CuriosityReference {
             # it (divisors 8 and 80) and would just consume packet space.
             rg1Hz.CycleCount
             rg10s.CycleCount
+
+            # Cycle slips are not downlinked: the packets have no spare room.
+            rg8Hz.CycleSlips
+            rg1Hz.CycleSlips
+            rg10s.CycleSlips
         }
 
         # ----------------------------------------------------------------------
